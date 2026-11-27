@@ -53,4 +53,3 @@ if __name__ == "__main__":
     parser.add_argument("--destination", type=Path, default=Path("models"))
     args = parser.parse_args()
     install(args.archive, args.sha256, args.destination)
-

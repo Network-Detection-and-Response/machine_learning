@@ -14,3 +14,4 @@ models/
 !.env.example
 dist/
 work/
+build/

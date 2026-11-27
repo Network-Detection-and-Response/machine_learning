@@ -1,0 +1,37 @@
+{
+  "scope": "local HTTP smoke/load; repeated synthetic payload; no detection-quality claim",
+  "batches": [
+    {
+      "batch_size": 1,
+      "requests": 10,
+      "concurrency": 2,
+      "p50_ms": 28.291150054428726,
+      "p95_ms": 28.87390006799251,
+      "flows_per_second": 70.22777673135232
+    },
+    {
+      "batch_size": 32,
+      "requests": 10,
+      "concurrency": 2,
+      "p50_ms": 28.015849995426834,
+      "p95_ms": 34.1035999590531,
+      "flows_per_second": 2277.174879048333
+    },
+    {
+      "batch_size": 128,
+      "requests": 10,
+      "concurrency": 2,
+      "p50_ms": 33.13860000343993,
+      "p95_ms": 43.11159998178482,
+      "flows_per_second": 7274.975900439884
+    },
+    {
+      "batch_size": 500,
+      "requests": 10,
+      "concurrency": 2,
+      "p50_ms": 53.4829999669455,
+      "p95_ms": 85.92300000600517,
+      "flows_per_second": 16908.091670162103
+    }
+  ]
+}

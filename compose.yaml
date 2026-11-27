@@ -1,0 +1,11 @@
+services:
+  ml-service:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MODEL_PATH: /srv/models/ndr_classifier_v2.joblib
+    volumes:
+      - ./models:/srv/models:ro
+    restart: unless-stopped
+    init: true

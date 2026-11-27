@@ -1,0 +1,15 @@
+Training 135,339 rows using capture groups; no port features.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\NetworkDetection\ndr_ml\train.py", line 163, in <module>
+    main()
+  File "D:\NetworkDetection\ndr_ml\train.py", line 146, in main
+    bundle, metrics = train_bundle(matrix, labels, df.get('capture_id'), split=args.split,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NetworkDetection\ndr_ml\train.py", line 78, in train_bundle
+    parts, selected_seed = partition_rows(labels, groups, seed)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NetworkDetection\ndr_ml\validation.py", line 51, in partition_rows
+    raise ValueError(f'Each class needs >=3 independent groups for train/calibration/test; '
+ValueError: Each class needs >=3 independent groups for train/calibration/test; found {'PortScan': 1, 'DDoS': 1, 'BruteForce': 1, 'Normal': 1}. Collect more independent captures/groups.

@@ -1,0 +1,17 @@
+{
+  "status": "ready",
+  "model": {
+    "artifact_version": "2",
+    "feature_profile": "no_ports",
+    "validation_type": "feature_group_holdout",
+    "calibration_method": "sigmoid",
+    "trained_at_utc": "2026-11-27T22:12:57.992066+03:00"
+  },
+  "classes": [
+    "Normal",
+    "PortScan",
+    "DDoS",
+    "BruteForce"
+  ],
+  "feature_count": 14
+}

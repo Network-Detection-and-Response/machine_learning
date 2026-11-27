@@ -12,3 +12,5 @@ models/
 .env
 .env.*
 !.env.example
+dist/
+work/

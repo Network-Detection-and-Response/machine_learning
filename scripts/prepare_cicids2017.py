@@ -37,7 +37,11 @@ def convert(chunk):
     port = nums['Destination Port'].to_numpy(dtype=float)
     labels = chunk['Label'].map(label_map).to_numpy()
     values = np.column_stack((d,p,b,syn,ack,rst,port))
-    valid = (pd.notna(labels) & np.isfinite(values).all(axis=1) &
+    original = nums.to_numpy(dtype=float)
+    integer_counters = (np.isfinite(original).all(axis=1) & (original >= 0).all(axis=1) &
+                        (original < 2**53).all(axis=1) &
+                        (original == np.floor(original)).all(axis=1))
+    valid = (pd.notna(labels) & integer_counters & np.isfinite(values).all(axis=1) &
              (d > 0) & (p > 0) & (b >= 0) &
              (syn >= 0) & (ack >= 0) & (rst >= 0) &
              (syn <= p) & (ack <= p) & (rst <= p) &
@@ -68,7 +72,7 @@ def main():
     if not paths: raise FileNotFoundError(f'No CSVs under {args.raw}')
     rng = np.random.default_rng(42)
     # Uniform bounded sample using random row priorities (not first-N bias).
-    kept = {c: pd.DataFrame(columns=OUTPUT+['_priority']) for c in CLASSES}
+    kept = {c: pd.DataFrame(columns=OUTPUT+['capture_id', '_priority']) for c in CLASSES}
     counts = {c: 0 for c in CLASSES}
     discarded = 0
     for path in paths:
@@ -76,6 +80,9 @@ def main():
         for chunk in pd.read_csv(path, chunksize=100_000, encoding='utf-8-sig',
                                  usecols=lambda x: x.strip() in INPUT, low_memory=False):
             cleaned = convert(chunk)
+            # Preserve actual source provenance. One CSV is not necessarily an
+            # independent session; capture holdout can legitimately be infeasible.
+            cleaned['capture_id'] = path.relative_to(Path(args.raw)).as_posix()
             discarded += len(chunk)-len(cleaned)
             for c, part in cleaned.groupby('label'):
                 counts[c] += len(part)
@@ -93,6 +100,6 @@ def main():
     print(f'Saved {len(output):,} rows to {path}')
     print('Available valid rows:', counts)
     print(f'Excluded/rejected: {discarded:,}')
-    print('WARNING: baseline only; possible byte-semantic shift and capture leakage.')
+    print('WARNING: dataset is exploratory; verify sensor byte/flag semantics and independent captures.')
 
 if __name__ == '__main__': main()

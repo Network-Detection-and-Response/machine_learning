@@ -1,6 +1,14 @@
 .git
 .venv
+.idea
 __pycache__
 .pytest_cache
-*.csv
+*.egg-info
+data
+models
+dist
+reports
+tests
 .env
+.env.*
+!.env.example

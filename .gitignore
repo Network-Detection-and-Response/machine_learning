@@ -7,7 +7,11 @@ __pycache__/
 .ruff_cache/
 
 data/
-models/
+models/*
+!models/ndr_classifier_v2.joblib
+!models/ndr_classifier_v2.joblib.sha256
+!models/metrics_v2.json
+!models/README.md
 
 .env
 .env.*

@@ -1,0 +1,330 @@
+{
+  "artifact_version": "2",
+  "feature_profile": "no_ports",
+  "validation_type": "feature_group_holdout",
+  "calibration_method": "sigmoid",
+  "trained_at_utc": "2026-11-27T19:12:57.992066+00:00",
+  "seed": 42,
+  "split_seed": 42,
+  "versions": {
+    "python": "3.12.2",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0"
+  },
+  "feature_names": [
+    "duration_ms",
+    "total_packets",
+    "total_bytes",
+    "dst_port",
+    "syn_count",
+    "ack_count",
+    "rst_count",
+    "bytes_per_packet",
+    "packets_per_sec",
+    "bytes_per_sec",
+    "syn_ratio",
+    "ack_ratio",
+    "rst_ratio",
+    "is_well_known_port"
+  ],
+  "selected_feature_names": [
+    "duration_ms",
+    "total_packets",
+    "total_bytes",
+    "syn_count",
+    "ack_count",
+    "rst_count",
+    "bytes_per_packet",
+    "packets_per_sec",
+    "bytes_per_sec",
+    "syn_ratio",
+    "ack_ratio",
+    "rst_ratio"
+  ],
+  "partitions": {
+    "train": {
+      "rows": 51118,
+      "groups": 33228,
+      "classes": {
+        "Normal": 22382,
+        "PortScan": 357,
+        "DDoS": 20868,
+        "BruteForce": 7511
+      },
+      "row_indices_sha256": "7485ceafa4874966041831f6967407bbce5b69299f22a1d15f49d086a5e3fed9"
+    },
+    "calibration": {
+      "rows": 48988,
+      "groups": 11076,
+      "classes": {
+        "Normal": 10671,
+        "PortScan": 19634,
+        "DDoS": 12524,
+        "BruteForce": 6159
+      },
+      "row_indices_sha256": "5ef976290821eb1322d17b19ee20b4ded9a5f698a8ee01af93618f4e36cc7652"
+    },
+    "test": {
+      "rows": 35233,
+      "groups": 11077,
+      "classes": {
+        "Normal": 6947,
+        "PortScan": 20009,
+        "DDoS": 6608,
+        "BruteForce": 1669
+      },
+      "row_indices_sha256": "293b64bb8f089e85f5dc570ddd45f3754d4a6257fb085d4e2f3c6dbd023938f1"
+    }
+  },
+  "feature_group_overlap": {
+    "train_calibration": 0,
+    "train_test": 0,
+    "calibration_test": 0
+  },
+  "calibration_before": {
+    "f1_macro": 0.5913599701765844,
+    "log_loss": 0.5008044550749515,
+    "brier_multiclass": 0.3410336953216067,
+    "ece_10_bins": 0.28889581082055305,
+    "classes": [
+      "Normal",
+      "PortScan",
+      "DDoS",
+      "BruteForce"
+    ],
+    "confusion_matrix": [
+      [
+        6822,
+        1,
+        68,
+        56
+      ],
+      [
+        19988,
+        19,
+        1,
+        1
+      ],
+      [
+        58,
+        0,
+        6550,
+        0
+      ],
+      [
+        43,
+        0,
+        0,
+        1626
+      ]
+    ],
+    "report": {
+      "Normal": {
+        "precision": 0.25350228531083946,
+        "recall": 0.9820066215632647,
+        "f1-score": 0.4029771398192451,
+        "support": 6947.0
+      },
+      "PortScan": {
+        "precision": 0.95,
+        "recall": 0.0009495726922884702,
+        "f1-score": 0.0018972489889659994,
+        "support": 20009.0
+      },
+      "DDoS": {
+        "precision": 0.9895754645716875,
+        "recall": 0.9912227602905569,
+        "f1-score": 0.9903984274589854,
+        "support": 6608.0
+      },
+      "BruteForce": {
+        "precision": 0.966131907308378,
+        "recall": 0.9742360695026963,
+        "f1-score": 0.9701670644391408,
+        "support": 1669.0
+      },
+      "accuracy": 0.4262197371782136,
+      "macro avg": {
+        "precision": 0.7898024142977262,
+        "recall": 0.7371037560122016,
+        "f1-score": 0.5913599701765844,
+        "support": 35233.0
+      },
+      "weighted avg": {
+        "precision": 0.8208559929396246,
+        "recall": 0.4262197371782136,
+        "f1-score": 0.3122415316476717,
+        "support": 35233.0
+      }
+    }
+  },
+  "calibration_after": {
+    "f1_macro": 0.9868700556512016,
+    "log_loss": 0.2131578906073592,
+    "brier_multiclass": 0.05973259544456498,
+    "ece_10_bins": 0.17079584843695286,
+    "classes": [
+      "Normal",
+      "PortScan",
+      "DDoS",
+      "BruteForce"
+    ],
+    "confusion_matrix": [
+      [
+        6744,
+        35,
+        98,
+        70
+      ],
+      [
+        1,
+        20006,
+        1,
+        1
+      ],
+      [
+        36,
+        16,
+        6555,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        1666
+      ]
+    ],
+    "report": {
+      "Normal": {
+        "precision": 0.9941037735849056,
+        "recall": 0.9707787534187419,
+        "f1-score": 0.9823028184400262,
+        "support": 6947.0
+      },
+      "PortScan": {
+        "precision": 0.9974572468464875,
+        "recall": 0.9998500674696387,
+        "f1-score": 0.9986522238306794,
+        "support": 20009.0
+      },
+      "DDoS": {
+        "precision": 0.9851217312894499,
+        "recall": 0.9919794188861986,
+        "f1-score": 0.9885386819484241,
+        "support": 6608.0
+      },
+      "BruteForce": {
+        "precision": 0.9585730724971231,
+        "recall": 0.9982025164769323,
+        "f1-score": 0.9779864983856765,
+        "support": 1669.0
+      },
+      "accuracy": 0.9925637896290409,
+      "macro avg": {
+        "precision": 0.9838139560544916,
+        "recall": 0.9902026890628779,
+        "f1-score": 0.9868700556512016,
+        "support": 35233.0
+      },
+      "weighted avg": {
+        "precision": 0.9926405309114774,
+        "recall": 0.9925637896290409,
+        "f1-score": 0.992552808516215,
+        "support": 35233.0
+      }
+    }
+  },
+  "f1_macro": 0.9868700556512016,
+  "port_shift_max_probability_difference": 0.0,
+  "forest_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 22,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 120,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "important_features": [
+    [
+      "bytes_per_packet",
+      0.24216771299012083
+    ],
+    [
+      "total_bytes",
+      0.1930122170955134
+    ],
+    [
+      "total_packets",
+      0.1367951962323234
+    ],
+    [
+      "packets_per_sec",
+      0.11591181994543406
+    ],
+    [
+      "duration_ms",
+      0.10751493061012901
+    ],
+    [
+      "bytes_per_sec",
+      0.0798948493270979
+    ],
+    [
+      "syn_ratio",
+      0.041859949853862335
+    ],
+    [
+      "ack_ratio",
+      0.041149467356318775
+    ],
+    [
+      "ack_count",
+      0.02272142307987075
+    ],
+    [
+      "syn_count",
+      0.018972299429086705
+    ],
+    [
+      "rst_ratio",
+      1.3408024290131884e-07
+    ],
+    [
+      "rst_count",
+      0.0
+    ]
+  ],
+  "independent_capture_validation": false,
+  "deployment_validated": false,
+  "limitations": [
+    "CICIDS2017 flow byte and TCP flag semantics may differ from the sensor.",
+    "Feature grouping prevents exact-vector leakage, not capture/session leakage.",
+    "DDoS label combines DoS and DDoS; flow-only BruteForce identification is limited.",
+    "Probabilities are calibrated on the sampled dataset, not deployment prevalence.",
+    "The model is a research candidate; independent sensor capture validation is still required."
+  ],
+  "capture_overlap": {
+    "train_calibration": 8,
+    "train_test": 8,
+    "calibration_test": 8
+  },
+  "source_sha256": "fb6e0fdf1050bc91a11862d9fe62351d27845efeb40bd3ad055f6db5dd61f4dd",
+  "source_file": "ndr_flows_v2.csv",
+  "artifact_sha256": "00445593a4a5e08da351602f820ec9491b2e6f7244aabec53e7336e81c642c9e"
+}

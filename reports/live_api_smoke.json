@@ -1,0 +1,54 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "checks": {
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "model_loaded": true
+      }
+    },
+    "ready": {
+      "status": 200,
+      "body": {
+        "status": "ready",
+        "model": {
+          "artifact_version": "2",
+          "feature_profile": "no_ports",
+          "validation_type": "feature_group_holdout",
+          "calibration_method": "sigmoid",
+          "trained_at_utc": "2026-11-27T19:12:57.992066+00:00"
+        },
+        "classes": [
+          "Normal",
+          "PortScan",
+          "DDoS",
+          "BruteForce"
+        ],
+        "feature_count": 14
+      }
+    },
+    "predict": {
+      "status": 200,
+      "latency_ms": 977.27,
+      "predicted_class": "Normal",
+      "probabilities": {
+        "Normal": 0.7272520190424248,
+        "PortScan": 0.10752951253408516,
+        "DDoS": 0.00418263592764925,
+        "BruteForce": 0.16103583249584077
+      },
+      "ml_confidence": 0.27274798095757524
+    },
+    "predict_batch": {
+      "status": 200,
+      "n": 2
+    },
+    "invalid_schema": {
+      "status": 422
+    },
+    "extra_field": {
+      "status": 200
+    }
+  }
+}

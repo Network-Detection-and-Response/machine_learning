@@ -1,0 +1,6 @@
+{
+  "recorded_metrics_exported": true,
+  "csv_recompute": false,
+  "csv_path": null,
+  "reason_if_blocked": "Independent CSV not present; threshold sweep and live metric recompute BLOCKED. Recorded holdout metrics from training were exported instead."
+}

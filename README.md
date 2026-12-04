@@ -1,3 +1,4 @@
+
 # NDR ML Detector
 
 ML-сервис для `Network-Detection-and-Response/backend`: Random Forest, четыре класса (`Normal`, `PortScan`, `DDoS`, `BruteForce`), FastAPI и воспроизводимое обучение. Версия v2 исключает портовые признаки и разделяет обучение, калибровку и тест по уникальным входам модели.
